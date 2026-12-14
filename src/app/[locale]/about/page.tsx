@@ -42,22 +42,25 @@ export default async function AboutPage({
         </div>
 
         <div className="about-bottom-info">
-          <div className="details-section">
-            <h3>{t('expertiseTitle')}</h3>
-            <ul className="expertise-list">
-              <li>{t('expertise1')}</li>
-              <li>{t('expertise2')}</li>
-              <li>{t('expertise3')}</li>
-              <li>{t('expertise4')}</li>
-              <li>{t('expertise5')}</li>
-            </ul>
-          </div>
-
           <div className="details-section philosophy-section">
             <h3>{t('philosophyTitle')}</h3>
             <blockquote>
               {t('philosophyQuote')}
             </blockquote>
+          </div>
+
+          <div className="details-section">
+            <h3>{t('expertiseTitle')}</h3>
+            <ul className="expertise-list">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <li key={i} className="expertise-item">
+                  <span className="expertise-name">
+                    {t(`expertise${i}`)}
+                  </span>
+                  <span className="expertise-desc">{t(`expertise${i}Desc`)}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

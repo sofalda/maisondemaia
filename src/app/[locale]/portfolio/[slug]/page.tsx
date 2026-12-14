@@ -35,8 +35,8 @@ export default async function PortfolioCategoryPage({
         )}
         {filteredProjects.map((project) => (
           <div key={project.id} id={project.id} className="project-group">
-            <h2 className="project-title">{typeof project.title === 'string' ? project.title : project.title[locale as 'en' | 'fr' | 'es'] ?? project.title.en}</h2>
-            <p className="project-location">{typeof project.location === 'string' ? project.location : project.location[locale as 'en' | 'fr' | 'es'] ?? project.location.en}</p>
+            {!category?.flat && <h2 className="project-title">{typeof project.title === 'string' ? project.title : project.title[locale as 'en' | 'fr' | 'es'] ?? project.title.en}</h2>}
+            {project.location && <p className="project-location">{typeof project.location === 'string' ? project.location : project.location[locale as 'en' | 'fr' | 'es'] ?? project.location.en}</p>}
             {project.credit && <p className="project-credit">{project.credit[locale as 'en' | 'fr' | 'es'] ?? project.credit.en}</p>}
             <div className="project-gallery">
               {project.images.map((img, idx) => (

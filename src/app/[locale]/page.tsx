@@ -32,9 +32,8 @@ async function HomeScreen({ localePromise }: { localePromise: Promise<{ locale: 
     {
       id: 'floral',
       title: servicesT('floralDesign'),
-      image: '/floral_highlight.png',
-      slug: 'floral',
-      comingSoon: true
+      image: '/home/floral.jpg',
+      slug: 'floral'
     }
   ];
 
@@ -64,7 +63,6 @@ async function HomeScreen({ localePromise }: { localePromise: Promise<{ locale: 
               >
                 <div className="highlight-overlay">
                   <h3>{item.title}</h3>
-                  {item.comingSoon && <p className="coming-soon-label">{servicesT('comingSoon')}</p>}
                 </div>
               </div>
             </Link>

@@ -46,6 +46,16 @@ export default async function PortfolioPage({
             </div>
             {items.length === 0 ? (
               <p className="coming-soon-message">{ts('comingSoon')}</p>
+            ) : cat.flat ? (
+              <div className="portfolio-grid">
+                {items.flatMap((project) => project.images).map((img) => (
+                  <div
+                    key={img}
+                    className="portfolio-card-image"
+                    style={{ backgroundImage: `url(${img})` }}
+                  ></div>
+                ))}
+              </div>
             ) : (
               <div className="portfolio-grid">
                 {items.map((project) => (
@@ -59,7 +69,7 @@ export default async function PortfolioPage({
                       style={{ backgroundImage: `url(${project.images[0]})` }}
                     ></div>
                     <h3 className="portfolio-card-title">{projectTitle(project, locale)}</h3>
-                    <p className="portfolio-card-location">{typeof project.location === 'string' ? project.location : project.location[locale as 'en' | 'fr' | 'es'] ?? project.location.en}</p>
+                    {project.location && <p className="portfolio-card-location">{typeof project.location === 'string' ? project.location : project.location[locale as 'en' | 'fr' | 'es'] ?? project.location.en}</p>}
                   </Link>
                 ))}
               </div>

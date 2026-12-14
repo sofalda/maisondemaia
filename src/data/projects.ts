@@ -7,7 +7,7 @@ export interface Project {
         fr: string;
         es: string;
     };
-    location: string | { en: string; fr: string; es: string };
+    location?: string | { en: string; fr: string; es: string };
     credit?: { en: string; fr: string; es: string };
     images: string[];
 }
@@ -48,7 +48,8 @@ export const projects: Project[] = [
             '/projects/christmas-tablescapes/12.jpg',
             '/projects/christmas-tablescapes/13.jpg',
             '/projects/christmas-tablescapes/14.jpg',
-            '/projects/christmas-tablescapes/15.jpg'
+            '/projects/christmas-tablescapes/15.jpg',
+            '/projects/christmas-tablescapes/16.jpg'
         ]
     },
     {
@@ -167,9 +168,9 @@ export const projects: Project[] = [
         category: 'events',
         location: { en: "Burgundy", fr: "Bourgogne", es: "Borgoña" },
         images: [
+            '/projects/fall-dinner/03.jpg',
             '/projects/fall-dinner/01.jpg',
             '/projects/fall-dinner/02.jpg',
-            '/projects/fall-dinner/03.jpg',
             '/projects/fall-dinner/04.jpg'
         ]
     },
@@ -222,10 +223,43 @@ export const projects: Project[] = [
             '/projects/los-angeles-home/13.jpg',
             '/projects/los-angeles-home/14.jpg'
         ]
+    },
+    {
+        id: 'floral-arrangements',
+        title: { en: "Bouquets", fr: "Bouquets", es: "Ramos" },
+        category: 'floral',
+        images: [
+            '/projects/floral-arrangements/09.jpg',
+            '/projects/floral-arrangements/01.jpg',
+            '/projects/floral-arrangements/02.jpg',
+            '/projects/floral-arrangements/03.jpg',
+            '/projects/floral-arrangements/04.jpg',
+            '/projects/floral-arrangements/05.jpg',
+            '/projects/floral-arrangements/06.jpg',
+            '/projects/floral-arrangements/07.jpg',
+            '/projects/floral-arrangements/08.jpg',
+            '/projects/floral-arrangements/10.jpg'
+        ]
+    },
+    {
+        id: 'floral-events',
+        title: { en: "Events", fr: "Événements", es: "Eventos" },
+        category: 'floral',
+        images: [
+            '/projects/coachella/07.jpg',
+            '/projects/christmas-tablescapes/07.jpg',
+            '/projects/christmas-tablescapes/08.jpg',
+            '/projects/valentines/07.jpg',
+            '/projects/valentines/08.jpg',
+            '/projects/coachella/01.jpg',
+            '/projects/fall-dinner/02.jpg',
+            '/projects/60th-birthday/02.jpg',
+            '/projects/60th-birthday/04.jpg'
+        ]
     }
 ];
 
-export const serviceCategories = [
+export const serviceCategories: { id: string; slug: string; image: string; flat?: boolean }[] = [
     {
         id: 'events',
         slug: 'events',
@@ -239,6 +273,6 @@ export const serviceCategories = [
     {
         id: 'floral',
         slug: 'floral',
-        image: '/floral_highlight.png'
+        image: '/home/floral.jpg'
     }
 ];
