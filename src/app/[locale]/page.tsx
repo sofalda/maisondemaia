@@ -20,20 +20,21 @@ async function HomeScreen({ localePromise }: { localePromise: Promise<{ locale: 
     {
       id: 'events',
       title: servicesT('eventDesign'),
-      image: '/events_highlight.png',
-      slug: 'event-design'
+      image: '/home/events.jpg',
+      slug: 'events'
+    },
+    {
+      id: 'interior',
+      title: servicesT('interiorStyling'),
+      image: '/projects/los-angeles-home/04.jpg',
+      slug: 'interior'
     },
     {
       id: 'floral',
       title: servicesT('floralDesign'),
       image: '/floral_highlight.png',
-      slug: 'floral-design'
-    },
-    {
-      id: 'interior',
-      title: servicesT('interiorStyling'),
-      image: '/interior_highlight.png',
-      slug: 'interior-styling'
+      slug: 'floral',
+      comingSoon: true
     }
   ];
 
@@ -56,13 +57,14 @@ async function HomeScreen({ localePromise }: { localePromise: Promise<{ locale: 
       <section className="home-services-highlights">
         <div className="highlights-grid">
           {highlights.map((item) => (
-            <Link key={item.id} href={`/services/${item.slug}`} className="highlight-card">
+            <Link key={item.id} href={`/portfolio#${item.slug}`} className="highlight-card">
               <div
                 className="highlight-image"
                 style={{ backgroundImage: `url(${item.image})` }}
               >
                 <div className="highlight-overlay">
                   <h3>{item.title}</h3>
+                  {item.comingSoon && <p className="coming-soon-label">{servicesT('comingSoon')}</p>}
                 </div>
               </div>
             </Link>

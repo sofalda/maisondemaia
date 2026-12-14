@@ -2,12 +2,15 @@
   --background: #fdfbf7;
   --foreground: #2c2c2c;
   --accent: #c1a28b;
+  --accent-text: #8c6a52; /* darker accent for readable text (4.7:1 on background) */
   --text-soft: #6b6b6b;
   --white: #ffffff;
 
   --font-serif: var(--font-playfair), serif;
   --font-sans: var(--font-inter), sans-serif;
   --font-hand: var(--font-birthstone), cursive;
+  /* Logo + page titles. Swap to var(--font-hand) to restore the script, or a Cormorant font var to try it */
+  --font-display: var(--font-serif);
 }
 
 * {
@@ -19,7 +22,7 @@
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
 }
@@ -109,19 +112,19 @@ section {
 
 /* About Page Refinement */
 .about-content {
-  max-width: 1400px;
+  max-width: 1300px;
   margin: 0 auto;
-  padding: 80px 40px;
+  padding: 50px 40px 80px;
 }
 
 .about-tagline {
   font-family: var(--font-serif);
-  font-size: 1rem;
-  color: var(--accent);
+  font-size: 1.2rem;
+  color: var(--accent-text);
   margin-top: 10px;
-  margin-bottom: 80px;
+  margin-bottom: 0;
   text-transform: uppercase;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.16em;
   text-align: center;
   max-width: 1200px;
   margin-left: auto;
@@ -131,9 +134,9 @@ section {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 120px;
-  align-items: flex-start;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 70px;
+  align-items: center;
 }
 
 .about-text-main {
@@ -141,8 +144,8 @@ section {
 }
 
 .about-text-main p {
-  margin-bottom: 30px;
-  font-size: 1rem;
+  margin-bottom: 24px;
+  font-size: 1.08rem;
   line-height: 1.8;
   color: #4a4a4a;
   font-weight: 300;
@@ -150,11 +153,11 @@ section {
 
 .about-text-main p.lead {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.5rem;
   color: var(--foreground);
   font-weight: 300;
   font-style: italic;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
   line-height: 1.6;
 }
 
@@ -166,7 +169,7 @@ section {
 }
 
 .about-bottom-info {
-  margin-top: 150px;
+  margin-top: 90px;
   padding-top: 0;
   border-top: none;
   display: grid !important;
@@ -182,9 +185,9 @@ section {
 
 .details-section h3 {
   font-family: var(--font-serif);
-  font-size: 1rem;
-  margin-bottom: 60px;
-  color: var(--accent);
+  font-size: 1.05rem;
+  margin-bottom: 30px;
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: 0.25em;
   text-align: center;
@@ -648,7 +651,7 @@ section {
 }
 
 .home-hero-text {
-  max-width: 800px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -679,9 +682,9 @@ section {
 /* Home Subtitle Fix */
 .home-hero-subtitle {
   font-family: var(--font-serif);
-  font-size: 1rem;
-  letter-spacing: 0.25em;
-  color: var(--accent);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-text);
   text-transform: uppercase;
   max-width: 1200px;
   /* Widened to span full width */
@@ -728,8 +731,9 @@ section {
   background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
   color: var(--white);
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
   text-align: center;
 }
 
@@ -821,5 +825,247 @@ section {
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 60px;
+  }
+}
+.coming-soon-label {
+  color: var(--white);
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.coming-soon-message {
+  text-align: center;
+  padding: 60px 20px;
+  opacity: 0.7;
+}
+
+/* Portfolio overview */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+}
+
+.portfolio-card {
+  display: block;
+}
+
+.portfolio-card-image {
+  aspect-ratio: 4/5;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  transition: opacity 0.4s ease;
+}
+
+.portfolio-card:hover .portfolio-card-image {
+  opacity: 0.85;
+}
+
+.portfolio-card-title {
+  font-size: 1.1rem;
+  text-align: center;
+  margin: 0;
+}
+
+.portfolio-card-location {
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 6px 0 0;
+}
+
+/* Project galleries on service pages */
+.projects-section {
+  padding-top: 20px;
+}
+
+.project-group {
+  margin-bottom: 80px;
+  scroll-margin-top: 120px;
+}
+
+.project-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 24px;
+}
+
+.project-title:has(+ .project-location) {
+  margin-bottom: 6px;
+}
+
+.project-location {
+  color: var(--accent-text);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+.project-location:has(+ .project-credit) {
+  margin-bottom: 4px;
+}
+
+.project-credit {
+  color: var(--accent-text);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 24px;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.gallery-image {
+  aspect-ratio: 4/5;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Keep hero subtitles on one line on desktop; size adapts to the viewport */
+@media (min-width: 900px) {
+  .home-hero-subtitle,
+  .about-tagline {
+    white-space: nowrap;
+    max-width: none;
+  }
+
+  .home-hero-subtitle {
+    font-size: min(1.1rem, 1.6vw);
+  }
+
+  .about-tagline {
+    font-size: min(1.2rem, 1.5vw);
+    letter-spacing: 0.12em;
+  }
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+}
+
+.portfolio-section {
+  scroll-margin-top: 190px;
+}
+
+.portfolio-subnav {
+  position: sticky;
+  top: 120px;
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  padding: 14px 20px;
+  margin: 0 0 50px;
+  background: rgba(253, 251, 247, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.portfolio-subnav a {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.portfolio-subnav a:hover {
+  color: inherit;
+}
+
+.back-to-top {
+  display: block;
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+#top {
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .portfolio-subnav {
+    top: 80px;
+    gap: 6px 20px;
+    padding: 10px 12px;
+  }
+
+  .portfolio-subnav a {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .portfolio-section {
+    scroll-margin-top: 160px;
+  }
+}
+
+/* Display typography: upright serif logo and page titles (replaces the script font) */
+.nav-logo-text,
+.home-hero-title,
+.title-large {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.nav-logo-text {
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.home-hero-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.title-large {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+  .nav-logo-text {
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+  }
+
+  .section-title h2 {
+    white-space: normal;
+    font-size: 1.6rem;
   }
 }
